@@ -1,0 +1,63 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body class="auth-page">
+
+<div class="auth-wrapper">
+
+    <section class="auth-intro">
+        <div class="auth-brand">📚 BookCycle</div>
+        <div class="auth-message">
+            <span class="auth-tag">STUDENT BOOK COMMUNITY</span>
+            <h1>Knowledge grows<br>when books are shared.</h1>
+            <p>Exchange, borrow and share textbooks with fellow students. Give every book another chapter.</p>
+            <div class="auth-book">📖 &nbsp; ♻️ &nbsp; 🎓</div>
+        </div>
+        <p class="auth-footer-text">Share Knowledge. Save Money. Reuse Textbooks.</p>
+    </section>
+
+    <section class="auth-form-section">
+        <div class="auth-card">
+            <div class="auth-icon">👋</div>
+            <h2>Welcome Back!</h2>
+            <p class="auth-subtitle">Login to continue your BookCycle journey.</p>
+
+            {% if form.errors %}
+                <p class="auth-error">Invalid username or password. Please try again.</p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username"
+                       placeholder="Enter your username" required>
+
+                <label for="id_password">Password</label>
+                <input type="password" name="password" id="id_password"
+                       placeholder="Enter your password" required>
+
+                <button type="submit" class="auth-button">Login to BookCycle →</button>
+            </form>
+
+            <p class="auth-register">
+                New to BookCycle?
+                <a href="{% url 'register' %}">Create an account</a>
+            </p>
+
+            <a href="/" class="auth-home">← Back to Home</a>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
+```

@@ -1,0 +1,50 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Book - BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="addbook-header">
+        <p>GROW OUR STUDENT LIBRARY</p>
+        <h1>Share Your Textbook 📚</h1>
+        <span>One book can make a difference in another student's journey.</span>
+    </section>
+
+    <main class="addbook-container">
+
+        <div class="addbook-card">
+
+            <h2>Book Information</h2>
+            <p class="addbook-description">
+                Enter your textbook details below.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="addbook-submit">
+                    + Share My Book
+                </button>
+            </form>
+
+            <div class="addbook-back">
+                <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>

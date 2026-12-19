@@ -1,0 +1,56 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BookCycle | Share Knowledge</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">A Smarter Way to Reuse Textbooks</p>
+
+            <h1>Give Your Books a Second Life.</h1>
+
+            <p>
+                Connect with fellow students, exchange textbooks,
+                borrow what you need, and share knowledge.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/books/" class="primary-btn">Explore Books</a>
+                <a href="/register/" class="secondary-btn">Join BookCycle</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>How BookCycle Works</h2>
+
+        <div class="feature-container">
+            <div class="feature-card">
+                <h3>📚 Exchange</h3>
+                <p>Exchange textbooks with other students.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🤝 Borrow</h3>
+                <p>Borrow books instead of buying new ones.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>💚 Share Free</h3>
+                <p>Give away books you no longer need.</p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Received Requests - BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="received-header">
+        <p>BOOK OWNER DASHBOARD</p>
+        <h1>Received Requests 📬</h1>
+        <span>Manage requests from students interested in your books.</span>
+    </section>
+
+    <main class="received-container">
+
+        <h2>Student Requests</h2>
+
+        <div class="received-grid">
+
+            {% for book_request in requests %}
+
+                <div class="received-card">
+
+                    <div class="received-icon">📖</div>
+
+                    <h3>{{ book_request.book.title }}</h3>
+
+                    <p>
+                        <strong>Requested by:</strong>
+                        {{ book_request.requester.username }}
+                    </p>
+
+                    <div class="received-message">
+                        <strong>Student's Message</strong>
+                        <p>{{ book_request.message|default:"No message" }}</p>
+                    </div>
+
+                    <div class="received-status status-{{ book_request.status }}">
+                        {{ book_request.get_status_display }}
+                    </div>
+
+                    <p class="received-date">
+                        <strong>Requested on:</strong>
+                        {{ book_request.created_at|date:"d M Y" }}
+                    </p>
+
+                    {% if book_request.status == 'pending' %}
+
+                        <div class="received-actions">
+
+                            <form method="POST"
+                                  action="{% url 'update_request_status' book_request.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        name="action"
+                                        value="approved"
+                                        class="approve-btn">
+                                    ✓ Approve
+                                </button>
+                            </form>
+
+                            <form method="POST"
+                                  action="{% url 'update_request_status' book_request.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        name="action"
+                                        value="rejected"
+                                        class="reject-btn">
+                                    ✕ Reject
+                                </button>
+                            </form>
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="processed-message">
+                            This request has already been processed.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="received-empty">
+                    <h3>📬 No Requests Yet</h3>
+                    <p>You haven't received any requests for your books.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="received-back">
+            <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>

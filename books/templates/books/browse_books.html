@@ -1,0 +1,125 @@
+
+<form method="GET" class="book-search">
+
+<select name="sort">
+    <option value="latest"
+        {% if selected_sort == 'latest' %}selected{% endif %}>
+        Latest First
+    </option>
+
+    <option value="oldest"
+        {% if selected_sort == 'oldest' %}selected{% endif %}>
+        Oldest First
+    </option>
+
+    <option value="title"
+        {% if selected_sort == 'title' %}selected{% endif %}>
+        Title A-Z
+    </option>
+</select>
+sort_by = request.GET.get('sort', 'latest')
+
+if sort_by == 'oldest':
+    books = books.order_by('created_at')
+elif sort_by == 'title':
+    books = books.order_by('title')
+else:
+    books = books.order_by('-created_at')
+
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search by title, author or subject..."
+        value="{{ query }}"
+    >
+
+    <select name="type">
+        <option value="">All Transaction Types</option>
+
+        <option value="exchange"
+            {% if selected_type == 'exchange' %}selected{% endif %}>
+            Exchange
+        </option>
+
+        <option value="borrow"
+            {% if selected_type == 'borrow' %}selected{% endif %}>
+            Borrow
+        </option>
+
+        <option value="free"
+            {% if selected_type == 'free' %}selected{% endif %}>
+            Free
+        </option>
+    </select>
+
+    <button type="submit">Search Books</button>
+
+</form>
+<div class="book-details-link">
+    <a href="{% url 'browse_books' %}">
+        Browse Available Books
+    </a>
+</div>
+
+<div class="books-grid">
+
+    {% for book in books %}
+
+        <div class="market-book-card">
+
+            <h3>{{ book.title }}</h3>
+
+            <p><strong>Author:</strong> {{ book.author }}</p>
+
+            <p><strong>Subject:</strong> {{ book.subject }}</p>
+
+            <p>
+                <strong>Condition:</strong>
+                {{ book.get_condition_display }}
+            </p>
+
+            <p>
+                <strong>Transaction:</strong>
+                {{ book.get_transaction_type_display }}
+            </p>
+
+            <a href="{% url 'book_details' book.id %}">
+                View Book Details →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No books available.</p>
+
+    {% endfor %}
+
+</div>
+
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1&q={{ query }}&type={{ selected_type }}">First</a>
+
+        <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&type={{ selected_type }}">
+            Previous
+        </a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&q={{ query }}&type={{ selected_type }}">
+            Next
+        </a>
+
+        <a href="?page={{ page_obj.paginator.num_pages }}&q={{ query }}&type={{ selected_type }}">
+            Last
+        </a>
+    {% endif %}
+
+</div>

@@ -1,0 +1,65 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="profile-header">
+        <p>YOUR STUDENT ACCOUNT</p>
+        <h1>My Profile 👤</h1>
+        <span>Manage your BookCycle activity.</span>
+    </section>
+
+    <main class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">👤</div>
+
+            <h2>{{ request.user.username }}</h2>
+            <p class="profile-email">
+                {{ request.user.email|default:"Email not provided" }}
+            </p>
+
+            <div class="profile-stats">
+
+                <div class="profile-stat">
+                    <h3>{{ my_books_count }}</h3>
+                    <p>Books Shared</p>
+                </div>
+
+                <div class="profile-stat">
+                    <h3>{{ my_requests_count }}</h3>
+                    <p>Books Requested</p>
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+                <a href="{% url 'my_books' %}" class="profile-btn">
+    Manage My Books
+</a>
+                <a href="{% url 'browse_books' %}" class="profile-btn secondary">
+                    Browse Books
+                </a>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="profile-back">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookCycle Dashboard</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="dashboard-welcome">
+        <p class="dashboard-tag">STUDENT DASHBOARD</p>
+        <h1>Welcome, {{ request.user.username }}! 👋</h1>
+        <p>Manage your books, discover new textbooks and connect with students.</p>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>What would you like to do?</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📚</div>
+                <h3>Browse Books</h3>
+                <p>Discover textbooks shared by other students.</p>
+                <a href="{% url 'browse_books' %}">Explore Books →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">➕</div>
+                <h3>Add a Book</h3>
+                <p>Share your textbooks with the student community.</p>
+                <a href="{% url 'add_book' %}">Add Book →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📖</div>
+                <h3>My Books</h3>
+                <p>Manage the textbooks you have shared.</p>
+                <a href="{% url 'my_books' %}">View My Books →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📩</div>
+                <h3>My Requests</h3>
+                <p>Track your book borrowing and exchange requests.</p>
+                <a href="{% url 'my_requests' %}">View Requests →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📬</div>
+                <h3>Received Requests</h3>
+                <p>Review requests from students interested in your books.</p>
+                <a href="{% url 'received_requests' %}">Manage Requests →</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View your student account information.</p>
+                <a href="{% url 'profile' %}">View Profile →</a>
+            </div>
+
+        </div>
+
+        <div class="logout-section">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </section>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Request Book - BookCycle</title>
+</head>
+<body>
+    <h1>Request This Book</h1>
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+    <h2>{{ book.title }}</h2>
+    <p><strong>Author:</strong> {{ book.author }}</p>
+    <p><strong>Subject:</strong> {{ book.subject }}</p>
+    <p><strong>Condition:</strong> {{ book.get_condition_display }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Submit Request</button>
+    </form>
+
+    <br>
+    <a href="/books/">Back to Available Books</a>
+</body>
+</html>

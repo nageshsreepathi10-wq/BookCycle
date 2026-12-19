@@ -1,0 +1,83 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Books - BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="mybooks-header">
+        <p>MY BOOK COLLECTION</p>
+        <h1>My Uploaded Books 📚</h1>
+        <span>Manage the textbooks you have shared with students.</span>
+    </section>
+
+    <main class="mybooks-container">
+
+        <div class="mybooks-heading">
+            <h2>Your Shared Textbooks</h2>
+            <a href="{% url 'add_book' %}" class="add-book-btn">
+                + Add Another Book
+            </a>
+        </div>
+
+        <div class="mybooks-grid">
+
+            {% for book in books %}
+
+                <div class="mybooks-card">
+
+                    <div class="mybooks-icon">📘</div>
+
+                    <h3>{{ book.title }}</h3>
+
+                    <p><strong>Author:</strong> {{ book.author }}</p>
+                    <p><strong>Subject:</strong> {{ book.subject }}</p>
+                    <p><strong>Condition:</strong> {{ book.get_condition_display }}</p>
+                    <p><strong>Transaction:</strong> {{ book.get_transaction_type_display }}</p>
+
+                    <div class="status-label">
+                        Status: {{ book.get_status_display }}
+                    </div>
+
+                    <div class="mybooks-actions">
+                        <a href="{% url 'edit_book' book.id %}" class="edit-btn">
+                            Edit Book
+                        </a>
+
+                        <a href="{% url 'delete_book' book.id %}" class="delete-btn">
+                            Delete Book
+                        </a>
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="mybooks-empty">
+                    <h3>📚 No Books Uploaded Yet</h3>
+                    <p>Start sharing your textbooks with other students!</p>
+                    <a href="{% url 'add_book' %}" class="add-book-btn">
+                        Upload Your First Book
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="mybooks-back">
+            <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} - BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+{% include 'books/navbar.html' %}
+
+<section class="details-header">
+    <p>BOOK INFORMATION</p>
+    <h1>{{ book.title }}</h1>
+    <span>Everything you need to know before requesting.</span>
+</section>
+
+<main class="details-container">
+    <div class="details-card">
+        <div class="details-icon">📘</div>
+
+        <h2>{{ book.title }}</h2>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Subject:</strong> {{ book.subject }}</p>
+        <p><strong>ISBN:</strong> {{ book.isbn|default:"Not provided" }}</p>
+        <p><strong>Condition:</strong> {{ book.get_condition_display }}</p>
+        <p><strong>Transaction:</strong> {{ book.get_transaction_type_display }}</p>
+        <p><strong>Shared by:</strong> {{ book.owner.username }}</p>
+
+        <div class="details-description">
+            <h3>Description</h3>
+            <p>{{ book.description|default:"No description provided." }}</p>
+        </div>
+
+        <a href="{% url 'request_book' book.id %}" class="details-request">
+            Request This Book →
+        </a>
+
+        <a href="{% url 'browse_books' %}" class="details-back">
+            ← Back to Browse Books
+        </a>
+    </div>
+</main>
+
+{% include 'books/footer.html' %}
+
+</body>
+</html>

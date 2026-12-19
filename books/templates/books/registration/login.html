@@ -1,0 +1,29 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookCycle Login</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+    <h1>Welcome Back to BookCycle</h1>
+    <h2>Student Login</h2>
+
+    {% if form.errors %}
+        <p style="color: red;">Invalid username or password.</p>
+    {% endif %}
+
+    <div class="form-card">
+<form method="POST"> </div>
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New student? <a href="/register/">Create an account</a></p>
+</body>
+</html>
+```

@@ -1,0 +1,95 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests - BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
+</head>
+<body>
+
+    {% include 'books/navbar.html' %}
+
+    <section class="requests-header">
+        <p>YOUR BOOK ACTIVITY</p>
+        <h1>My Book Requests 📩</h1>
+        <span>Track the textbooks you have requested.</span>
+    </section>
+
+    <main class="requests-container">
+        {% if messages %}
+    {% for message in messages %}
+        <div class="success-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+        <h2>Your Requests</h2>
+
+        <div class="requests-grid">
+
+            {% for book_request in requests %}
+
+                <div class="request-card">
+
+                    <div class="request-icon">📘</div>
+
+                    <h3>{{ book_request.book.title }}</h3>
+
+                    <p>
+                        <strong>Author:</strong>
+                        {{ book_request.book.author }}
+                    </p>
+
+                    <div class="request-status status-{{ book_request.status }}">
+                        {{ book_request.get_status_display }}
+                    </div>
+
+                    <div class="request-message">
+                        <strong>Your Message</strong>
+                        <p>{{ book_request.message|default:"No message" }}</p>
+                    </div>
+
+                    <p class="request-date">
+                        <strong>Requested On:</strong>
+                        {{ book_request.created_at|date:"d M Y" }}
+                    </p>
+
+{% if book_request.status == 'pending' %}
+    <form method="POST"
+          action="{% url 'cancel_book_request' book_request.id %}">
+        {% csrf_token %}
+        <button type="submit" class="cancel-request-btn">
+            Cancel Request
+        </button>
+    </form>
+{% endif %}
+
+
+                </div>
+
+            {% empty %}
+
+                <div class="requests-empty">
+                    <h3>📚 No Requests Yet</h3>
+                    <p>You haven't requested any books. Explore the library!</p>
+                    <a href="{% url 'browse_books' %}">Browse Books →</a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="requests-navigation">
+            <a href="{% url 'browse_books' %}">Browse Available Books</a>
+            <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+        </div>
+
+    </main>
+
+    {% include 'books/footer.html' %}
+
+</body>
+</html>
