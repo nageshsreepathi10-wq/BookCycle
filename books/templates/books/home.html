@@ -1,26 +1,80 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>BookCycle</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookCycle | Share Knowledge</title>
     <link rel="stylesheet" href="{% static 'books/style.css' %}">
 </head>
 <body>
 
-    <h1>Welcome to BookCycle!</h1>
+    {% include 'books/navbar.html' %}
 
-    <p>Share books. Save money. Help students.</p>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">A Smarter Way to Reuse Textbooks</p>
 
-    <h2>Explore BookCycle</h2>
+            <h1>Give Your Books a Second Life.</h1>
 
-    <a href="/register/">Student Registration</a>
-    <br><br>
+            <p>
+                Connect with fellow students, exchange textbooks,
+                borrow what you need, and share knowledge.
+            </p>
 
-    <a href="/accounts/login/">Student Login</a>
-    <br><br>
+            <div class="hero-buttons">
+                <a href="{% url 'browse_books' %}" class="primary-btn">
+                    Explore Books
+                </a>
 
-    <a href="/admin/">Admin Panel</a>
+                <a href="{% url 'register' %}" class="secondary-btn">
+                    Join BookCycle
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>How BookCycle Works</h2>
+
+        <div class="feature-card">
+            <h3>Exchange Books</h3>
+            <p>Exchange textbooks with other students and discover useful study materials.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Borrow Books</h3>
+            <p>Borrow the books you need without spending unnecessarily.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Share for Free</h3>
+            <p>Share your unused textbooks and help another student learn.</p>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Start Sharing Knowledge Today!</h2>
+            <p>Join the BookCycle student community.</p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'register' %}" class="primary-btn">
+                    Get Started
+                </a>
+
+                <a href="{% url 'login' %}" class="secondary-btn">
+                    Student Login
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'books/footer.html' %}
 
 </body>
 </html>

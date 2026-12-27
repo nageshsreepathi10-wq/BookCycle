@@ -1,20 +1,42 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookCycle Registration</title>
+    <title>Register | BookCycle</title>
     <link rel="stylesheet" href="{% static 'books/style.css' %}">
 </head>
-<body>
-    <h1>Welcome to BookCycle</h1>
-    <h2>Student Registration</h2>
-    <div class="form-card">
-    <form method="POST"> </div>
-        {% csrf_token %}
-        {{ form.as_p }}
 
-        <button type="submit">Register</button>
-    </form>
+<body class="register-page">
+
+    {% include 'books/navbar.html' %}
+
+    <section class="dashboard-welcome">
+        <p class="dashboard-tag">JOIN OUR COMMUNITY</p>
+        <h1>Welcome to BookCycle!</h1>
+        <p>Create your student account and start sharing knowledge.</p>
+    </section>
+
+    <div class="form-card">
+        <h2>Student Registration</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p style="text-align:center; margin-top:20px;">
+            Already registered?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+
+    {% include 'books/footer.html' %}
+
 </body>
 </html>

@@ -1,28 +1,54 @@
 
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Request Book - BookCycle</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Book | BookCycle</title>
+    <link rel="stylesheet" href="{% static 'books/style.css' %}">
 </head>
 <body>
-    <h1>Request This Book</h1>
-    {% if error %}
-    <p style="color: red;">{{ error }}</p>
-{% endif %}
 
-    <h2>{{ book.title }}</h2>
-    <p><strong>Author:</strong> {{ book.author }}</p>
-    <p><strong>Subject:</strong> {{ book.subject }}</p>
-    <p><strong>Condition:</strong> {{ book.get_condition_display }}</p>
+    {% include 'books/navbar.html' %}
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
+    <section class="dashboard-welcome">
+        <p class="dashboard-tag">BOOKCYCLE COMMUNITY</p>
+        <h1>Request This Book</h1>
+        <p>Submit your request and connect with the book owner.</p>
+    </section>
 
-        <button type="submit">Submit Request</button>
-    </form>
+    <section class="request-book-section"></section>
 
-    <br>
-    <a href="/books/">Back to Available Books</a>
+        <h2>{{ book.title }}</h2>
+
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Subject:</strong> {{ book.subject }}</p>
+        <p><strong>Condition:</strong> {{ book.get_condition_display }}</p>
+        <p><strong>Transaction:</strong> {{ book.get_transaction_type_display }}</p>
+
+        {% if error %}
+            <p class="auth-error">{{ error }}</p>
+        {% endif %}
+
+        <h3>Request Details</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Submit Request</button>
+        </form>
+
+        <p style="text-align:center; margin-top:20px;">
+            <a href="{% url 'browse_books' %}">
+                Back to Available Books
+            </a>
+        </p>
+
+    </section>
+
+    {% include 'books/footer.html' %}
+
 </body>
 </html>
