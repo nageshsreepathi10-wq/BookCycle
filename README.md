@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="assets/bookcycle-banner.png" width="100%" alt="BookCycle Banner">
+</p>
 # BookCycle
 # 📚 BookCycle – Reusable Textbook Network
 
